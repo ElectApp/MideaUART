@@ -1,5 +1,5 @@
 # MideaUART
-Arduino framework library for controlling Midea home appliances using the UART protocol. It is improved from [Mac Zhou](https://github.com/dudanov/MideaUART) for add function
+Arduino framework library for controlling Midea home appliances using the UART protocol. It is modified from [Sergey Dudanov](https://github.com/dudanov/MideaUART) for add function
 1. getErrorCode()
 2. getAirconType() => 0x02=Fixed speed A/C, 0x03=Inverter
 
