@@ -84,12 +84,6 @@ void loop() {
 
 ## My thanks
 
-to the following people for their contributions to reverse engineering the UART protocol and source code in the following repositories:
+to source code in the following repositories:
 
-* [Mac Zhou](https://github.com/mac-zhou/midea-msmart)
-* [Rene Klootwijk](https://github.com/reneklootwijk/midea-uart)
-* [NeoAcheron](https://github.com/NeoAcheron/midea-ac-py)
-
-### Your thanks
-
-If this project was useful to you, you can [buy me](https://paypal.me/dudan0v) a Cup of coffee :)
+* [Sergey Dudanov](https://github.com/dudanov/MideaUART) 
