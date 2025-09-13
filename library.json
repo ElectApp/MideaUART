@@ -1,12 +1,12 @@
 {
   "name": "MideaUART",
   "version": "2.1.0",
-  "description": "A library for controlling Midea home appliances using the UART protocol.",
+  "description": "A library for controlling Midea home appliances using the UART protocol. It is modified from https://github.com/dudanov/MideaUART",
   "keywords": "midea, iot, air-conditioner, uart, serial, control, home-automation, electrolux, qlima, comfee, artel",
   "repository":
   {
     "type": "git",
-    "url": "https://github.com/dudanov/MideaUART.git"
+    "url": "https://github.com/ElectApp/MideaUART"
   },
   "authors":
   [
@@ -14,6 +14,11 @@
       "name": "Sergey Dudanov",
       "email": "sergey.dudanov@gmail.com",
       "url": "https://fb.com/dudanov"
+    },
+    {
+      "name": "Somsak Elect",
+      "email": "somsak.elect.new@gmail.com",
+      "url": "https://fb.com/somsakelect"
     }
   ],
   "license": "MIT",
