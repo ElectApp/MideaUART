@@ -21,6 +21,7 @@ namespace midea {
 
 //Comment for disable
 // #define MD_DEBUG_EN  1
+// #define MD_DEBUG_CTRL_ONLY  1
 
 enum ApplianceType : uint8_t {
   DEHUMIDIFIER = 0xA1,

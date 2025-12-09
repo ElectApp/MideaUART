@@ -160,6 +160,8 @@ class AirConditioner : public ApplianceBase {
     this->m_queueRequestPriority(FrameType::DEVICE_QUERY, std::move(qdata));
     //this->m_sendFrame(FrameType::DEVICE_QUERY, std::move(qdata));
   }
+
+  uint8_t m_ctrlCnt = 0;
   
 };
 

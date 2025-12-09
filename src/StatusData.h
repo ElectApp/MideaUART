@@ -69,6 +69,7 @@ class StatusData : public FrameData {
   StatusData() : FrameData({0x40, 0x00, 0x00, 0x00, 0x7F, 0x7F, 0x00, 0x00, 0x00, 0x00,
                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                             0x00, 0x00, 0x00, 0x00}) {}
+
   StatusData(const FrameData &data) : FrameData(data) {}
 
   /// Copy status from another StatusData
@@ -118,8 +119,15 @@ class StatusData : public FrameData {
   float getPowerUsage() const;
 
   void setBeeper(bool state) {
-    this->m_setMask(1, true, 2);
+    this->m_setMask(1, true, 2); 
     this->m_setMask(1, state, 64);
+    //Force buzzer ON only
+    // this->m_setMask(1, true, 2);
+    // this->m_setMask(1, true, 64);
+  }
+
+  void setCtrlCounter(uint8_t v) {
+    this->m_setValue(23, v);
   }
 
   void setPower(bool state) {
@@ -193,9 +201,6 @@ class StatusData : public FrameData {
   /* SLEEP MODE */
   bool m_getSleep() const { return this->m_getValue(10, 1); }
   void m_setSleep(bool state) { this->m_setMask(10, state, 1); }
-
-  //Other
-  
 };
 
 

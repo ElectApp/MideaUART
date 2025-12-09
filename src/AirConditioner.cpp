@@ -83,6 +83,9 @@ void AirConditioner::control(const Control &control) {
     status.setMode(mode);
     status.setPreset(preset);
     status.setBeeper(this->m_beeper);
+    //Update counter for sloved the buzzer on the fixed speed A/C controller not alarm
+    this->m_ctrlCnt += 1;
+    status.setCtrlCounter(this->m_ctrlCnt);
     status.appendCRC();
     if (isModeChanged && preset != Preset::PRESET_NONE && preset != Preset::PRESET_SLEEP) {
       // Last command with preset

@@ -44,7 +44,7 @@ class FrameData {
     this->m_data[idx] |= (value << shift);
   }
   void m_setMask(uint8_t idx, bool state, uint8_t mask = 255) { this->m_setValue(idx, state ? mask : 0, mask); }
-
+  
 };
 
 class NetworkNotifyData : public FrameData {

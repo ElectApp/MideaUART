@@ -251,6 +251,7 @@ void ApplianceBase::m_sendFrameRaw(const uint8_t* data, uint16_t len) {
     this->printHexArray("TX", data, len);
     // Serial.printf("m_period=%u\n", this->m_period);
   #endif
+
   this->m_stream->write(data, len);
   this->m_isBusy = true;
   this->m_periodTimer.setCallback([this](Timer *timer) {
@@ -265,8 +266,15 @@ void ApplianceBase::m_sendFrameRaw(const uint8_t* data, uint16_t len) {
 // }
 
 void ApplianceBase::printHexArray(String key, const uint8_t *d, uint16_t len) {
-  //key += " = ";
-  key += " [" + String(len) + "] = ";
+  // Frame filter
+  #ifdef MD_DEBUG_CTRL_ONLY
+    if(len < 30) return;
+    bool ok = d[10]==0x40 || d[10]==0xC0;
+    if(!ok) return;
+    key += "=";
+  #else
+    key += "[" + String(len) + "]=";
+  #endif
   Serial.print(key);
   for (unsigned short i = 0; i < len; i++) {
     String v = String(d[i], HEX);
@@ -274,6 +282,7 @@ void ApplianceBase::printHexArray(String key, const uint8_t *d, uint16_t len) {
       v = "0" + v;
     }
     v += " ";
+    v.toUpperCase();
     Serial.print(v);
   }
   Serial.println();
